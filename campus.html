@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+ 
+  <title>Campus Life</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+/* Responsive */
+@media (max-width: 768px) {
+  .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+  .programs h1 {
+    font-size: 36px;
+  }
+}
+    body {
+      background: #0b1c3a;
+      color: white;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: #0b1c3a;
+    }
+
+    .navbar h2 {
+      font-weight: bold;
+    }
+
+    .nav-links a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: white;
+      opacity: 0.8;
+    }
+
+    .nav-links a.active {
+      background: #2c3e6b;
+      padding: 8px 15px;
+      border-radius: 20px;
+      opacity: 1;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(rgba(11,28,58,0.8), rgba(11,28,58,0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1') center/cover;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      margin: 20px 0;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 600px;
+      margin: auto;
+      opacity: 0.8;
+    }
+
+    /* Grid Section */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .card {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1; /* square */
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+    .card:hover img {
+      transform: scale(1.05);
+    }
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 photos in a row */
+  gap: 20px;
+  padding: 40px;
+}
+    .card-content {
+      position: absolute;
+      bottom: 0;
+      padding: 20px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      width: 100%;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .tag.blue { background: #3498db; }
+    .tag.green { background: #2ecc71; }
+    .tag.orange { background: #f39c12; }
+    .tag.purple { background: #9b59b6; }
+
+    .card h3 {
+   
+  font-size: 18px;
+  font-weight: bold;
+}
+    
+    .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.logo span {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #f2f3f5;   /* grey text */
+  font-weight: 500;
+  transition: 0.3s;
+}
+nav ul li a:hover {
+  color: #babbbef4;   /* blue on hover */
+}
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between; /* pushes left & right apart */
+  align-items: center;            /* vertically centers everything */
+  padding: 10px 40px;
+  background-color: #010d16b1;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* space between logo and text */
+}
+
+.logo-section img {
+  height: 50px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px; /* spacing between menu items */
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #2c3e50;
+  font-size: 18px;
+}
+.card h3 {
+  font-size: 20px;
+  font-weight: bold;
+}
+.tag.red { background: #e74c3c; }
+.tag.pink { background: #ff6b81; }
+.tag.yellow { background: #f1c40f; color: black; }
+.card-content {
+  position: absolute;
+  bottom: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  width: 100%;
+}
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .programs h1 {
+    font-size: 36px;
+  }
+}
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .card {
+    padding: 15px;
+  }
+}
+/* Responsive */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .programs h1 {
+    font-size: 36px;
+  }
+}
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .card {
+    padding: 15px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+    <header class="navbar">
+  <div class="logo">
+    <img src="logo.jpg" alt="Logo">
+    <span>Adhyayan</span>
+  </div>
+
+  <nav>
+     <ul>
+                <li><a href="index.html" >Home</a></li>
+                <li><a href="program.html" >Programs</a></li>
+                <li><a href="admission.html">Admission</a></li>
+                <li><a href="campus-life.html" class="active">Campus Life</a></li>
+                <li><a href="contact.html" >Contact</a></li>
+            </ul>
+  </nav>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h4>ADHYAYAN INSTITUTIONS</h4>
+    <h1>Campus Life</h1>
+    <p>Where every corner tells a story — of learning, friendship, and growth.</p>
+  </div>
+
+  <!-- Grid Cards -->
+  <div class="grid">
+
+    <div class="card">
+      <img src="glance.jpeg">
+      <div class="card-content">
+        <span class="tag blue">Campus</span>
+        <h3>Campus at a Glance</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="building.jpeg">
+      <div class="card-content">
+        <span class="tag purple">Campus</span>
+        <h3>Main Building & Entrance</h3>
+      </div>
+    </div>
+<div class="card">
+      <img src="photo14.jpeg">
+      <div class="card-content">
+        <span class="tag purple">Campus</span>
+        <h3>Assembly</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="pool.jpeg">
+      <div class="card-content">
+        <span class="tag green">Facilities</span>
+        <h3>Swimming Pool</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="lab.jpeg">
+      <div class="card-content">
+        <span class="tag orange">Academics</span>
+        <h3>Science Laboratory</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="assembly.jpeg">
+      <div class="card-content">
+        <span class="tag purple">School Life</span>
+        <h3>Morning Assembly</h3>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="yoga.jpg">
+      <div class="card-content">
+        <span class="tag green">Activities</span>
+        <h3>Yoga & Wellness Day</h3>
+      </div>
+    </div>
+
+
+<div class="card">
+  <img src="enivromental day.jpg">
+  <div class="card-content">
+    <span class="tag red">Events</span>
+    <h3>Environment Day</h3>
+  </div>
+</div>
+
+<div class="card">
+  <img src="photo12.jpeg">
+  <div class="card-content">
+    <span class="tag orange">Events</span>
+    <h3>Cultural Performance</h3>
+  </div>
+</div>
+
+<div class="card">
+  <img src="photo10.jpeg">
+  <div class="card-content">
+    <span class="tag green">School Life</span>
+    <h3>Morning Assembly</h3>
+  </div>
+</div>
+
+
+
+<div class="card">
+  <img src="photo5.jpeg">
+  <div class="card-content">
+    <span class="tag purple">School Life</span>
+    <h3>Students with Teachers</h3>
+  </div>
+</div>
+
+<div class="card">
+  <img src="photo1.jpeg">
+  <div class="card-content">
+    <span class="tag red">School Life</span>
+    <h3>Class Photo</h3>
+  </div>
+</div>
+
+<div class="card">
+  <img src="photo4.jpeg">
+  <div class="card-content">
+    <span class="tag purple">Events</span>
+    <h3>Farewell Ceremony</h3>
+  </div>
+</div>
+
+<div class="card">
+  <img src="photo3.jpeg">
+  <div class="card-content">
+    <span class="tag red">Events</span>
+    <h3>Interact Unite 2026 — District Conference</h3>
+  </div>
+</div>
+
+<div class="card">
+  <img src="photo13.jpeg">
+  <div class="card-content">
+    <span class="tag blue">Events</span>
+    <h3>Teachers' Day Celebration</h3>
+  </div>
+</div>
+
+<div class="card">
+  <img src="photo12.jpeg">
+  <div class="card-content">
+    <span class="tag orange">Events</span>
+    <h3>Children's Day Celebration</h3>
+  </div>
+</div>
+<div class="card">
+  <img src="sports.jpeg">
+  <div class="card-content">
+    <span class="tag blue">Events</span>
+    <h3>Sports day Celebration</h3>
+  </div>
+</div>
+<div class="card">
+  <img src="photo6.jpeg">
+  <div class="card-content">
+    <span class="tag red">Events</span>
+    <h3>Independence Day Celebration</h3>
+  </div>
+</div>
+
+</div>
+  
+</body>
+</html>
